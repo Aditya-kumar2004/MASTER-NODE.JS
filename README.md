@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://images.unsplash.com/photo-1618477247222-ac60c628574e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Node.js Study Tracker Banner" width="100%" style="border-radius: 10px;" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1a2e,50:16213e,100:0f3460&height=200&section=header&text=NODE.JS%20Study%20Tracker&fontSize=48&fontColor=00d4ff&fontAlignY=38&desc=Advanced%20Web%20Development%20%7C%20INT222&descAlignY=60&descSize=18&descColor=a0aec0&animation=fadeIn" alt="Node.js Study Tracker Banner" width="100%" />
 
   <br />
   <br />
