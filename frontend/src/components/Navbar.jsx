@@ -79,28 +79,36 @@ const Navbar = () => {
 
           {isLoggedIn ? (
             <>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '999px', padding: '5px 14px 5px 6px' }}>
-                <div style={{ width: '26px', height: '26px', borderRadius: '50%', background: 'linear-gradient(135deg,#6366f1,#8b5cf6)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 700, color: 'white', flexShrink: 0 }}>
+              <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full p-1 sm:pl-1 sm:pr-3.5">
+                <div className="flex-shrink-0 w-7 h-7 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-[11px] font-bold text-white shadow-inner">
                   {auth.user?.name?.charAt(0).toUpperCase()}
                 </div>
-                <span style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-secondary)', whiteSpace: 'nowrap' }} className="hidden sm:block">
+                <span className="hidden sm:block text-[13px] font-medium text-slate-300 max-w-[100px] truncate">
                   {auth.user?.name}
                 </span>
               </div>
               <button onClick={auth.logout}
-                style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '7px 14px', borderRadius: '999px', border: '1px solid rgba(239,68,68,0.2)', background: 'rgba(239,68,68,0.08)', color: '#f87171', fontSize: '13px', fontWeight: 500, cursor: 'pointer', transition: 'all 0.2s ease' }}
-                onMouseEnter={e => { e.currentTarget.style.background='rgba(239,68,68,0.15)'; e.currentTarget.style.borderColor='rgba(239,68,68,0.4)'; }}
-                onMouseLeave={e => { e.currentTarget.style.background='rgba(239,68,68,0.08)'; e.currentTarget.style.borderColor='rgba(239,68,68,0.2)'; }}>
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                className="flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-full border border-red-500/20 bg-red-500/10 text-red-400 hover:bg-red-500/20 hover:border-red-500/40 transition-all cursor-pointer">
+                <svg className="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h6a2 2 0 012 2v1"/>
                 </svg>
-                <span className="hidden sm:inline">Logout</span>
+                <span className="hidden sm:inline text-[13px] font-medium">Logout</span>
               </button>
             </>
           ) : (
             <>
-              <Link to="/signin"><button className="btn-ghost" style={{ padding: '9px 18px', fontSize: '0.875rem' }}>Sign In</button></Link>
-              <Link to="/signup"><button className="btn-primary" style={{ padding: '9px 20px', fontSize: '0.875rem' }}>Get Started →</button></Link>
+              <Link to="/signin" className="hidden sm:block">
+                <button className="btn-ghost" style={{ padding: '8px 16px', fontSize: '0.85rem' }}>Sign In</button>
+              </Link>
+              <Link to="/signin" className="sm:hidden text-sm font-medium text-slate-400 hover:text-white transition-colors" style={{marginRight: '4px'}}>
+                Sign In
+              </Link>
+              <Link to="/signup">
+                <button className="btn-primary" style={{ padding: '8px 16px', fontSize: '0.85rem' }}>
+                  <span className="sm:hidden">Sign Up</span>
+                  <span className="hidden sm:inline">Get Started →</span>
+                </button>
+              </Link>
             </>
           )}
         </div>
