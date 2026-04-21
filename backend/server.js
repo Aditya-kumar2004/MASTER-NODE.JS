@@ -35,6 +35,11 @@ app.use('/api/auth',        authRoutes);
 app.use('/api/progress',    progressRoutes);
 app.use('/api/suggestions', suggestionRoutes);
 
+// Root route for Vercel testing
+app.get('/', (req, res) => {
+  res.send('MASTER NODE.JS Backend is Running! 🚀');
+});
+
 const PORT = process.env.PORT || 5000;
 
 // Connect to MongoDB
